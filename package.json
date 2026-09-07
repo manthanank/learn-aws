@@ -1,0 +1,25 @@
+{
+  "name": "learn-aws",
+  "version": "1.0.0",
+  "description": "An exhaustive, production-grade Amazon Web Services (AWS) cloud architecture & SRE masterclass.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/aws.test.mjs"
+  },
+  "keywords": [
+    "aws",
+    "cloud",
+    "devops",
+    "sre",
+    "solutions-architect",
+    "iam",
+    "vpc",
+    "ecs",
+    "eks",
+    "serverless",
+    "lambda"
+  ],
+  "author": "Manthan Ank",
+  "license": "MIT"
+}

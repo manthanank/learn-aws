@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AppTeamCeiling",
+      "Effect": "Allow",
+      "Action": ["s3:*", "dynamodb:*", "sqs:*", "logs:*", "cloudwatch:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverTouchIam",
+      "Effect": "Deny",
+      "Action": "iam:*",
+      "Resource": "*"
+    }
+  ]
+}

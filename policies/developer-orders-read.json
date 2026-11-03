@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListOrdersBucket",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::orders-prod",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["reports/*", "home/${aws:username}/*"]
+        }
+      }
+    },
+    {
+      "Sid": "ReadReportsAndOwnHome",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": [
+        "arn:aws:s3:::orders-prod/reports/*",
+        "arn:aws:s3:::orders-prod/home/${aws:username}/*"
+      ]
+    },
+    {
+      "Sid": "WriteOwnHomeEncryptedOnly",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::orders-prod/home/${aws:username}/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:x-amz-server-side-encryption": "aws:kms"
+        }
+      }
+    },
+    {
+      "Sid": "DenyWithoutTls",
+      "Effect": "Deny",
+      "Action": "s3:*",
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    }
+  ]
+}

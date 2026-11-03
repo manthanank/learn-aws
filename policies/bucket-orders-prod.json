@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AnalyticsAccountReadsReports",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::222233334444:root" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::orders-prod/reports/*"
+    },
+    {
+      "Sid": "DenyOutsideOrg",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::orders-prod", "arn:aws:s3:::orders-prod/*"],
+      "Condition": {
+        "StringNotEquals": { "aws:PrincipalOrgID": "o-a1b2c3d4e5" }
+      }
+    }
+  ]
+}

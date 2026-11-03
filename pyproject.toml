@@ -1,0 +1,21 @@
+[project]
+name = "learn-aws"
+version = "1.1.0"
+description = "Starter FastAPI service for the learn-aws guide: an IAM policy evaluator, a VPC subnet planner and compute capacity maths."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
